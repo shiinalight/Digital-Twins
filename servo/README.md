@@ -4,7 +4,7 @@ A digital twin of a small hobby servo (SG90). It predicts how a healthy servo sh
 
 **The twin currently runs on a simulated servo.** The firmware, wiring and serial link run on real hardware, but I don't have a usable measurement of the real servo's position yet (see [What I learned](#what-i-learned)).
 
-![Twin detecting a blocked servo](docs/live.png)
+<img src="docs/live.png" alt="Twin detecting a blocked servo" width="600">
 
 *Simulated run: the servo is blocked at 100° during the last move. The twin detects it 0.09 s later and stops pushing against the obstacle.*
 
@@ -42,7 +42,7 @@ These numbers show that the method works when the real system has the same struc
 
 ## Hardware
 
-![Two Arduino Unos, a servo and a potentiometer on a breadboard](docs/setup.jpg)
+<img src="docs/setup.jpg" alt="Two Arduino Unos, a servo and a potentiometer on a breadboard" width="420">
 
 | From | To |
 |---|---|

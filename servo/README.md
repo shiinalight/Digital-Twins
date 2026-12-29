@@ -16,6 +16,7 @@ A digital twin of a small hobby servo (SG90). It predicts how a healthy servo sh
 | Servo moving on command from the PC | Real hardware |
 | Parameter identification | Simulated servo |
 | Kalman filter and fault detection | Simulated servo |
+| [Mount and coupler](hardware) for the potentiometer | Designed in CAD, not printed yet |
 | Measured position of the real servo | Not done yet |
 
 ## How it works
@@ -113,8 +114,12 @@ python twin/fit.py data/steps.csv
 
 The plan was to measure the servo with the potentiometer. The electronics worked, but the servo arm only spun against the end of the potentiometer shaft without turning it, so the reading didn't change. Without a proper coupler there is no torque transfer and no usable measurement.
 
+That led to a [3D-printable mount](hardware) that holds both parts on one axis and joins them with a coupler:
+
+<a href="hardware"><img src="docs/mount.png" alt="CAD model of the servo and potentiometer mount" width="480"></a>
+
 ## Next steps
 
-- Measure the real position with a servo that has a feedback wire, or by using the potentiometer inside the SG90
+- Print the [mount](hardware) and measure the real position with the potentiometer
 - Identify the real servo and compare its parameters with the simulation
 - Run the fault detection on hardware

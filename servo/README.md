@@ -4,9 +4,9 @@ A digital twin of a small hobby servo (SG90). It predicts how a healthy servo sh
 
 **The twin currently runs on a simulated servo.** The firmware, wiring and serial link run on real hardware, but I don't have a usable measurement of the real servo's position yet (see [What I learned](#what-i-learned)).
 
-<img src="docs/live.png" alt="Twin detecting a blocked servo" width="600">
+<img src="docs/live.gif" alt="Animation of the simulated servo and its twin" width="640">
 
-*Simulated run: the servo is blocked at 100° during the last move. The twin detects it 0.09 s later and stops pushing against the obstacle.*
+*Simulated run. Blue is the servo, green is where the twin expects it to be. When the servo is blocked, the two separate and the twin stops it.*
 
 ## Status
 
@@ -27,18 +27,54 @@ A digital twin of a small hobby servo (SG90). It predicts how a healthy servo sh
    - a Kalman filter that estimates where the servo really is
 4. **Fault detection**: if the two differ by more than 8° for 50 ms, the twin reports a fault and commands the last measured position.
 
-## Results in simulation
+## The simulation
+
+### What is simulated
+
+A simulated servo takes the place of the real one. It receives angle commands and returns a noisy angle reading every 10 ms, as a real servo with a position sensor would.
+
+The servo and the twin use the same type of model, but the twin doesn't get the servo's parameters. It has to identify them first.
+
+$$\ddot{\theta} = \omega_n^2 \, (u(t - T_d) - \theta) - 2 \zeta \omega_n \dot{\theta}, \qquad |\dot{\theta}| \le v_{max}$$
+
+Here $\theta$ is the angle, $u$ the command, $T_d$ the dead time and $v_{max}$ the maximum speed. The model is calculated in steps of 1 ms.
+
+### Step 1: identify the servo
+
+The servo follows a series of small and large steps, and `fit.py` finds the parameters that reproduce the recording best.
 
 | Parameter | True | Identified |
 |---|---|---|
-| Natural frequency | 32 rad/s | 32.6 rad/s |
-| Damping ratio | 0.75 | 0.76 |
-| Maximum speed | 330 °/s | 330 °/s |
-| Dead time | 30 ms | 30 ms |
+| Natural frequency $\omega_n$ | 32 rad/s | 32.6 rad/s |
+| Damping ratio $\zeta$ | 0.75 | 0.76 |
+| Maximum speed $v_{max}$ | 330 °/s | 330 °/s |
+| Dead time $T_d$ | 30 ms | 30 ms |
 
-The simulated sensor has 0.5° of noise. Before the fault, the Kalman filter reduced the RMS error from 0.46° to 0.27°.
+### Step 2: run the twin and block the servo
 
-These numbers show that the method works when the real system has the same structure as the model. A real servo also has friction, backlash and a changing load, so I expect larger errors there.
+<img src="docs/live.png" alt="Angles and gap during the simulated run" width="600">
+
+| Time | What happens |
+|---|---|
+| 0–5 s | The servo moves between 60° and 150°. The twin follows closely and the gap stays near zero. |
+| 5.00 s | Command to move from 60° to 150°. |
+| 5.15 s | An obstacle stops the servo at 100°. The twin still expects it to move on, so the gap grows. |
+| 5.24 s | The gap has been above 8° for 50 ms. The twin reports a fault and commands the measured position, 101°. |
+| After | The servo holds its position and no longer pushes against the obstacle. |
+
+The lower plot shows the gap between the expected and the estimated angle, with the 8° limits in red.
+
+### Two design decisions
+
+**Why two estimates?** The Kalman filter corrects itself with every measurement, so it follows the servo even when it is blocked. The free-running model ignores the measurements and keeps showing what a healthy servo would do. Only the difference between the two reveals the fault.
+
+**Why command the measured angle and not the filtered one?** The filter also trusts the model, which still expects movement. At the moment of detection its estimate was about 113° although the servo was stuck at 100°, so using it would have kept the servo pushing.
+
+### Limits
+
+- The sensor noise is 0.5° (standard deviation). Before the fault, the Kalman filter reduced the RMS error from 0.46° to 0.27°.
+- The servo and the twin share the same model structure. A real servo also has friction, backlash and a changing load, so I expect larger errors there.
+- The 8° and 50 ms limits are chosen for this simulation and need to be tuned on hardware.
 
 ## Hardware
 
@@ -63,6 +99,7 @@ No hardware needed:
 pip install -r requirements.txt
 python twin/fit.py
 python twin/live.py
+python twin/animate.py
 ```
 
 With hardware and a position sensor on `A0`, upload `firmware/servo_twin`, then:

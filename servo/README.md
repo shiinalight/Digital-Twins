@@ -1,0 +1,83 @@
+# Servo digital twin
+
+A digital twin of a small hobby servo (SG90). It predicts how a healthy servo should move, compares that with the measured angle, and commands a safe position when the servo is blocked.
+
+**The twin currently runs on a simulated servo.** The firmware, wiring and serial link run on real hardware, but I don't have a usable measurement of the real servo's position yet (see [What I learned](#what-i-learned)).
+
+![Twin detecting a blocked servo](docs/live.png)
+
+*Simulated run: the servo is blocked at 100° during the last move. The twin detects it 0.09 s later and stops pushing against the obstacle.*
+
+## Status
+
+| Part | Tested on |
+|---|---|
+| Arduino firmware, serial commands, wiring | Real hardware |
+| Servo moving on command from the PC | Real hardware |
+| Parameter identification | Simulated servo |
+| Kalman filter and fault detection | Simulated servo |
+| Measured position of the real servo | Not done yet |
+
+## How it works
+
+1. **Model** (`servo_model.py`): a second-order system with a speed limit and a dead time.
+2. **Identification** (`fit.py`): finds natural frequency, damping, maximum speed and dead time from a series of steps, using least squares. Small steps reveal the dynamics, large steps the speed limit.
+3. **Twin** (`live.py`): runs two things next to the servo:
+   - a free-running model that says where a healthy servo would be
+   - a Kalman filter that estimates where the servo really is
+4. **Fault detection**: if the two differ by more than 8° for 50 ms, the twin reports a fault and commands the last measured position.
+
+## Results in simulation
+
+| Parameter | True | Identified |
+|---|---|---|
+| Natural frequency | 32 rad/s | 32.6 rad/s |
+| Damping ratio | 0.75 | 0.76 |
+| Maximum speed | 330 °/s | 330 °/s |
+| Dead time | 30 ms | 30 ms |
+
+The simulated sensor has 0.5° of noise. Before the fault, the Kalman filter reduced the RMS error from 0.46° to 0.27°.
+
+These numbers show that the method works when the real system has the same structure as the model. A real servo also has friction, backlash and a changing load, so I expect larger errors there.
+
+## Hardware
+
+![Two Arduino Unos, a servo and a potentiometer on a breadboard](docs/setup.jpg)
+
+| From | To |
+|---|---|
+| Uno 1 `D9` | Servo signal |
+| Uno 2 `5V` | Servo power |
+| Uno 2 `GND` | Servo ground and Uno 1 `GND` |
+| Uno 1 `5V`, `A0`, `GND` | Potentiometer |
+
+The second Uno only supplies power, so that the servo's current peaks don't disturb the measuring board. The two `5V` pins must not be connected.
+
+The firmware accepts `S0` to `S180` at 115200 baud, answers `OK` or `ERR`, and sends time, command and sensor reading 100 times per second. The command format is the same as in my [FPGA servo controller](https://github.com/shiinalight/fpga-uart-servo).
+
+## Run it
+
+No hardware needed:
+
+```
+pip install -r requirements.txt
+python twin/fit.py
+python twin/live.py
+```
+
+With hardware and a position sensor on `A0`, upload `firmware/servo_twin`, then:
+
+```
+python twin/record.py <port> data/steps.csv
+python twin/fit.py data/steps.csv
+```
+
+## What I learned
+
+The plan was to measure the servo with the potentiometer. The electronics worked, but the servo arm only spun against the end of the potentiometer shaft without turning it, so the reading didn't change. Without a proper coupler there is no torque transfer and no usable measurement.
+
+## Next steps
+
+- Measure the real position with a servo that has a feedback wire, or by using the potentiometer inside the SG90
+- Identify the real servo and compare its parameters with the simulation
+- Run the fault detection on hardware

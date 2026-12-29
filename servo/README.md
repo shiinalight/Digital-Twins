@@ -35,7 +35,7 @@ A simulated servo takes the place of the real one. It receives angle commands an
 
 The servo and the twin use the same type of model, but the twin doesn't get the servo's parameters. It has to identify them first.
 
-$$\ddot{\theta} = \omega_n^2 \, (u(t - T_d) - \theta) - 2 \zeta \omega_n \dot{\theta}, \qquad |\dot{\theta}| \le v_{max}$$
+$$\ddot{\theta} = \omega_n^2 (u(t - T_d) - \theta) - 2 \zeta \omega_n \dot{\theta}, \qquad |\dot{\theta}| \le v_{max}$$
 
 Here $\theta$ is the angle, $u$ the command, $T_d$ the dead time and $v_{max}$ the maximum speed. The model is calculated in steps of 1 ms.
 

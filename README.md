@@ -10,7 +10,9 @@ A thermal model predicts how a small heater should warm up. When I blew on the s
 
 ## [Servo](servo): in simulation
 
-<a href="servo"><img src="servo/docs/demo.gif" alt="Interactive 3D model: the servo arm hits a pin and the twin stops it" width="700"></a>
+<a href="https://shiinalight.github.io/digital-twins/servo/demo/"><img src="servo/docs/demo.gif" alt="Interactive 3D demo: a pencil blocks the servo arm and the twin stops it" width="700"></a>
+
+**[Try it in your browser](https://shiinalight.github.io/digital-twins/servo/demo/)**: move the servo, block it with a pencil and take the mount apart.
 
 A motion model and a Kalman filter detect when a servo is blocked and stop it from pushing. The firmware runs on hardware, and the twin runs on a simulated servo.
 

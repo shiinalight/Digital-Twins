@@ -2,43 +2,33 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Servo digital twin: interactive demo</title>
-<meta name="description" content="Move a simulated servo, block it, and watch its digital twin notice.">
+<meta name="description" content="Move a simulated servo, block it with a pencil, and watch its digital twin notice.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <section class="stage" aria-label="3D model of the servo mount">
-    <canvas id="view" role="img" aria-label="Servo, coupler and potentiometer on a printed mount. Drag to turn, scroll or pinch to zoom."></canvas>
-    <p id="status" class="status" role="status">Loading the model…</p>
-    <p class="hint">Drag to turn, scroll or pinch to zoom</p>
-  </section>
+<canvas id="view" role="img" aria-label="A servo, coupler and potentiometer on a small mount, on a wooden desk. Drag to look around, scroll or pinch to zoom."></canvas>
 
-  <section class="panel">
+<header>
+  <div>
     <h1>Servo digital twin</h1>
-    <p class="intro">The twin predicts how a healthy servo should move. Block the arm and see how it notices.</p>
+    <p>Simulated servo. The mount is designed, not printed yet.</p>
+  </div>
+  <a href="https://github.com/shiinalight/digital-twins/tree/main/servo">Code on GitHub</a>
+</header>
 
-    <label for="angle" class="angle"><span>Servo angle</span><output id="angleText" for="angle">90°</output></label>
+<div class="controls">
+  <p id="status" role="status">Setting up the desk…</p>
+  <div class="bar">
+    <label for="angle">Servo <output id="angleText" for="angle">90°</output></label>
     <input id="angle" type="range" min="0" max="180" value="90">
-
-    <div class="buttons">
-      <button id="block" class="main">Block the arm</button>
-      <button id="sweep" aria-pressed="false">Sweep</button>
-      <button id="apart" aria-pressed="false">Take apart</button>
-    </div>
-
-    <dl>
-      <div><dt><i class="servo"></i>Measured</dt><dd id="measured">90°</dd></div>
-      <div><dt><i class="twin"></i>Expected by the twin</dt><dd id="expected">90°</dd></div>
-      <div><dt>Gap after filtering (limit 8°)</dt><dd id="gap">0°</dd></div>
-    </dl>
-    <canvas id="plot" aria-label="Measured and expected angle over the last four seconds"></canvas>
-
-    <p class="note">The servo is simulated in your browser. The mount is designed but not printed yet. <a href="https://github.com/shiinalight/digital-twins/tree/main/servo">Code and details on GitHub</a></p>
-  </section>
-</main>
+    <button id="sweep" aria-pressed="false">Sweep</button>
+    <button id="block" class="main">Block the arm</button>
+    <button id="apart" aria-pressed="false">Take apart</button>
+  </div>
+</div>
 <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -4,4 +4,5 @@ Small digital twins built with an Arduino Uno and Python. Each one follows the s
 
 | Project | What it is | Status |
 |---|---|---|
+| [heater](heater) | Resistor heater with a thermistor: thermal model, live prediction and automatic shutdown | Runs live on real hardware |
 | [servo](servo) | Hobby servo with parameter identification, Kalman filter and fault detection | Firmware runs on hardware, twin runs on a simulated servo |

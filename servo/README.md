@@ -8,6 +8,20 @@ A digital twin of a small hobby servo (SG90). It predicts how a healthy servo sh
 
 *Simulated run. Blue is the servo, green is where the twin expects it to be. When the servo is blocked, the two separate and the twin stops it.*
 
+## Interactive demo
+
+<img src="docs/demo.gif" alt="The interactive demo: sweeping, blocking and taking the model apart" width="700">
+
+A page in [`demo/`](demo) runs the same model and twin in the browser, on a 3D model of the [mount](hardware). You can move the servo, block it and take the mount apart. The moment of impact plays in slow motion, because the twin reacts in about 0.1 s.
+
+To run it locally:
+
+```
+python -m http.server -d demo
+```
+
+Then open http://localhost:8000.
+
 ## Status
 
 | Part | Tested on |
@@ -16,6 +30,7 @@ A digital twin of a small hobby servo (SG90). It predicts how a healthy servo sh
 | Servo moving on command from the PC | Real hardware |
 | Parameter identification | Simulated servo |
 | Kalman filter and fault detection | Simulated servo |
+| Interactive demo | Simulated servo |
 | [Mount and coupler](hardware) for the potentiometer | Designed in CAD, not printed yet |
 | Measured position of the real servo | Not done yet |
 

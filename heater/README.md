@@ -138,3 +138,11 @@ python twin/heater_twin.py run <port>
 - Pause the heater briefly during each measurement to remove the jump
 - Calibrate in a small enclosure and compare the RMS error
 - Test other faults, such as a disconnected resistor, and find out whether the twin can tell them apart
+
+## Next version: a whole board (planned)
+
+<a href="board"><img src="board/docs/fan-off.jpg" alt="Concept render of a heater board coloured by temperature" width="680"></a>
+
+*Concept render with simulated temperatures. The board is not built yet.*
+
+This twin follows one temperature at one point. The [next version](board) would use a custom board with four heaters, eight sensors and a fan, and predict the temperature everywhere on it.

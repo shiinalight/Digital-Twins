@@ -1,6 +1,6 @@
-# Thermal board twin (concept)
+# Heater board twin (concept)
 
-The next twin I want to build: a circuit board with four heaters, eight temperature sensors and a fan. The twin would predict the temperature of the whole board, not just one point.
+The next version of my [heater twin](..): a circuit board with four heaters, eight temperature sensors and a fan. The twin would predict the temperature of the whole board, not just one point.
 
 **Status:** concept only. There is no board, firmware or interactive demo yet. The pictures are renders with simulated temperatures.
 

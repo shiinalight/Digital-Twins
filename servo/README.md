@@ -10,9 +10,9 @@ A digital twin of a small hobby servo (SG90). It predicts how a healthy servo sh
 
 ## Interactive demo
 
-<a href="https://shiinalight.github.io/digital-twins/servo/demo/"><img src="docs/demo.gif" alt="The interactive demo: sweeping, blocking and taking the model apart" width="700"></a>
+<a href="https://shiinalight.github.io/Digital-Twins/servo/demo/"><img src="docs/demo.gif" alt="The interactive demo: sweeping, blocking and taking the model apart" width="700"></a>
 
-**[Open the demo](https://shiinalight.github.io/digital-twins/servo/demo/)**
+**[Open the demo](https://shiinalight.github.io/Digital-Twins/servo/demo/)**
 
 The page in [`demo/`](demo) runs the same model and twin in the browser, on a 3D model of the [mount](hardware). You can move the servo, block it with a pencil and take the mount apart. The moment of impact plays in slow motion, because the twin reacts in about 0.1 s.
 

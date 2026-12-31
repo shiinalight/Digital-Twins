@@ -12,9 +12,9 @@ Next version, planned: [a heater board](heater/board) where the twin predicts th
 
 ## [Servo](servo): in simulation
 
-<a href="https://shiinalight.github.io/Digital-Twins/servo/demo/"><img src="servo/docs/demo.gif" alt="Interactive 3D demo: a pencil blocks the servo arm and the twin stops it" width="700"></a>
+<a href="servo"><img src="servo/docs/live.gif" alt="The simulated servo is blocked and its twin detects it" width="62%"></a> <a href="servo/hardware"><img src="servo/docs/mount.png" alt="CAD model of the 3D-printable servo and potentiometer mount" width="36%"></a>
 
-**[Try it in your browser](https://shiinalight.github.io/Digital-Twins/servo/demo/)**: move the servo, block it with a pencil and take the mount apart.
+*Left: simulated run. Blue is the servo, green is where the twin expects it to be. Right: the [3D-printable mount](servo/hardware) for measuring the real servo, designed but not printed yet.*
 
 A motion model and a Kalman filter detect when a servo is blocked and stop it from pushing. The firmware runs on hardware, and the twin runs on a simulated servo.
 

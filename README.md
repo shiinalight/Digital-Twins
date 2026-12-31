@@ -12,7 +12,7 @@ Next version, planned: [a heater board](heater/board) where the twin predicts th
 
 ## [Servo](servo): in simulation
 
-<a href="servo"><img src="servo/docs/live.gif" alt="The simulated servo is blocked and its twin detects it" width="62%"></a> <a href="servo/hardware"><img src="servo/docs/mount.png" alt="CAD model of the 3D-printable servo and potentiometer mount" width="36%"></a>
+<a href="servo"><img src="servo/docs/live.gif" alt="The simulated servo is blocked and its twin detects it" width="61.5%"></a> <a href="servo/hardware"><img src="servo/docs/mount.png" alt="CAD model of the 3D-printable servo and potentiometer mount" width="36.45%"></a>
 
 *Left: simulated run. Blue is the servo, green is where the twin expects it to be. Right: the [3D-printable mount](servo/hardware) for measuring the real servo, designed but not printed yet.*
 
